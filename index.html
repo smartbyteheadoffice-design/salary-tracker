@@ -1,0 +1,72 @@
+iting{variant="standard" id="41852"}
+<!DOCTYPE html>
+<html>
+<head>
+<title>In-Out Salary Tracker</title>
+<style>
+body{font-family:Arial;text-align:center;margin-top:40px}
+input,button{padding:10px;margin:5px;font-size:16px}
+table{margin:auto;margin-top:20px;border-collapse:collapse}
+td,th{border:1px solid black;padding:8px}
+</style>
+</head>
+
+<body>
+
+<h2>In-Out Salary Tracker</h2>
+
+<label>In Time:</label>
+<input type="time" id="inTime">
+
+<label>Out Time:</label>
+<input type="time" id="outTime">
+
+<button onclick="addRecord()">Add</button>
+
+<h3 id="today"></h3>
+
+<table id="table">
+<tr>
+<th>Day</th>
+<th>Hours</th>
+<th>Salary</th>
+</tr>
+</table>
+
+<h3 id="summary"></h3>
+
+<script>
+let rate=31;
+let totalHours=0;
+let totalSalary=0;
+let days=0;
+
+function addRecord(){
+
+let inTime=document.getElementById("inTime").value;
+let outTime=document.getElementById("outTime").value;
+
+let inDate=new Date("1970-01-01T"+inTime+":00");
+let outDate=new Date("1970-01-01T"+outTime+":00");
+
+let hours=(outDate-inDate)/1000/60/60;
+
+let salary=hours*rate;
+
+days++;
+totalHours+=hours;
+totalSalary+=salary;
+
+let table=document.getElementById("table");
+let row=table.insertRow();
+row.insertCell(0).innerHTML=days;
+row.insertCell(1).innerHTML=hours.toFixed(2);
+row.insertCell(2).innerHTML="₹"+salary.toFixed(2);
+
+document.getElementById("today").innerHTML=
+"Today Hours: "+hours.toFixed(2)+" | Today Salary: ₹"+salary.toFixed(2);
+
+document.getElementById("summary").innerHTML=
+"Total Days: "+days+
+"<br>Total Hours: "+totalHours.toFixed(2)+
+"<br>Total Salary: ₹"+totalSalary.toFi
